@@ -1,96 +1,65 @@
 package com.uce.pa2.u2;
 
-import java.time.LocalDateTime;
-import java.util.List;
+import java.util.Optional;
 
-import com.uce.pa2.u2.application.CategoriaService;
-import com.uce.pa2.u2.application.ClienteService;
-import com.uce.pa2.u2.application.EmpleadoService;
-import com.uce.pa2.u2.application.MetodoPagosService;
 import com.uce.pa2.u2.application.PedidoService;
-import com.uce.pa2.u2.application.ProductoService;
-import com.uce.pa2.u2.pedidos.domain.model.Categoria;
 import com.uce.pa2.u2.pedidos.domain.model.Pedido;
-import com.uce.pa2.u2.pedidos.domain.model.Producto;
 
-import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
 
 @QuarkusMain
 public class Main implements QuarkusApplication {
+ 
     @Inject
     private PedidoService pedidoService;
-
-    @Inject
-    private ProductoService productoService;
-
-    @Inject
-    private CategoriaService categoriaService;
-    @Inject
-    private EmpleadoService empleadoService;
-    @Inject
-    private MetodoPagosService metodoPagosService;
-
-    @Inject
-    private ClienteService clienteService;
-
-    public static void main(String[] args) {
-        Quarkus.run(Main.class, args);
+ 
+    public static void main(String... args) {
+ 
+        io.quarkus.runtime.Quarkus.run(Main.class, args);
+ 
     }
-
+ 
     @Override
     public int run(String... args) throws Exception {
-        System.out.println("[Main] Funciono");
-        Pedido p1 = new Pedido();
-        p1.setFecha(LocalDateTime.now());
-        p1.setProducto("Audifonos Soundcore q11i");
-        p1.setPrecio(35.00);
-        p1.setNumero("abcdfd");
-        pedidoService.guardar(p1);
-
-        System.out.println(pedidoService.buscarPorNumeroNative("abcdfd"));
-
-        List<Pedido> pedidos = this.pedidoService.buscarTodos();
-        for (Pedido pedido : pedidos) {
-            System.out.println(pedido.toString());
-        }
-
-        System.out.println(this.pedidoService.buscarPorNumeroNative("abcdfd"));
+        System.out.println("Hello, Quarkus!");
+ 
+ 
+   
+        Pedido pedido2 = new Pedido();
+        pedido2.setNumero("PED-001");
+        pedido2.setProducto("Laptop");
+ 
+       pedidoService.guardar(pedido2);
+ 
+    //BuscarPorNumeroNamed
+      Optional<Pedido> pedidoEncontrado=  pedidoService.buscarPorNumeroNamed("PED-001");
+       
+      System.out.println("Pedido Encontrado por número(Named): " + pedidoEncontrado);
+ 
+      //buscar por producto Named
+ 
+      Optional<Pedido> pedidoEncontrado2 = pedidoService.buscarPorProductoNamed("Laptop");
+   System.out.println("Pedido Encontrado por producto(Named): " + pedidoEncontrado2);
+     
+ 
+ 
+ 
+       //BuscarPorNumeroNamedNative
+      Optional<Pedido> pedidoEncontrado3=  pedidoService.buscarPorNumeroNamedNative("PED-001");
+       
+      System.out.println("Pedido Encontrado por número(NamedNative): " + pedidoEncontrado3);
+ 
+            //buscar por producto NamedNative
+ 
+      Optional<Pedido> pedidoEncontrado4 = pedidoService.buscarPorProductoNamedNative("Laptop");
+   System.out.println("Pedido Encontrado por producto(NamedNative): " + pedidoEncontrado4);
+       
+ 
         return 0;
     }
-
-    //Prueba de busqueda por numero de producto con NamedQuery y agregar una impresion que muestre lo que se imprime en consola y poder identificarlo
-    public void pruebaNamedQueryNumero() {
-
-        System.out.println("Prueba de busqueda por numero de producto con NamedQuery");
-        Pedido p1 = new Pedido();
-        p1.setFecha(LocalDateTime.now());
-        p1.setProducto("Audifonos Soundcore q11i");
-        p1.setPrecio(35.00);
-        p1.setNumero("abcdfd");
-        pedidoService.guardar(p1);
-
-        System.out.println(this.pedidoService.buscarPorNumeroNamed("abcdfd"));
-    }
-
-
-   
-    //Prueba de busqueda por producto con NamedQuery
-    public void pruebaNamedQueryProducto() {
-        System.out.println("Prueba de busqueda por producto con NamedQuery");
-        Pedido p1 = new Pedido();
-        p1.setFecha(LocalDateTime.now());
-        p1.setProducto("Audifonos Soundcore q11i");
-        p1.setPrecio(35.00);
-        p1.setNumero("abcdfd");
-        pedidoService.guardar(p1);
-
-        System.out.println(this.pedidoService.buscarPorProductoNamed("Audifonos Soundcore q11i"));
-    }
-
-
-
-
+ 
+ 
+ 
 }

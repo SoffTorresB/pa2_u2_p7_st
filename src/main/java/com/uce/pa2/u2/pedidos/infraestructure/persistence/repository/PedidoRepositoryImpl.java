@@ -59,22 +59,22 @@ public class PedidoRepositoryImpl implements PedidoRepository {
     public List<Pedido> readAll() {
         TypedQuery<Pedido> myQuery = this.entityManager.createQuery("SELECT p FROM Pedido p", Pedido.class);
         return myQuery.getResultList();
-        }
+    }
 
     @Override
     public Optional<Pedido> readByNumberNative(String numero) {
         Query myquery = this.entityManager
-                .createNativeQuery("Select * from pedidos p WHERE p.pdd_numero=:numeroVariable",Pedido.class);
+                .createNativeQuery("Select * from pedidos p WHERE p.pdd_numero=:numeroVariable", Pedido.class);
         myquery.setParameter("numeroVariable", numero);
-        Pedido p =  (Pedido) myquery.getSingleResult();
-        
-        return Optional.ofNullable( p);
+        Pedido p = (Pedido) myquery.getSingleResult();
+
+        return Optional.ofNullable(p);
     }
 
     @Override
     public List<Pedido> readAllNative() {
         Query myQuery = this.entityManager.createNativeQuery("SELECT * FROM pedidos");
-return myQuery.getResultList();
+        return myQuery.getResultList();
 
     }
 
@@ -86,7 +86,7 @@ return myQuery.getResultList();
         if (!miQuery.getResultList().isEmpty()) {
             pedido = miQuery.getResultList().get(0);
         }
-        return Optional.ofNullable(pedido);  
+        return Optional.ofNullable(pedido);
     }
 
     @Override
@@ -98,6 +98,27 @@ return myQuery.getResultList();
             pedido = miQuery.getResultList().get(0);
         }
         return Optional.ofNullable(pedido);
+    }
+
+    @Override
+    public Optional<Pedido> readByProductNamedNative(String producto) {
+        System.out.println("Implementacion de readByProductNamedNative");
+        Query myquery = this.entityManager
+                .createNativeQuery("Select * from pedidos p WHERE p.pdd_producto=:productoVariable", Pedido.class);
+        myquery.setParameter("productoVariable", producto);
+        Pedido p = (Pedido) myquery.getSingleResult();
+        return Optional.ofNullable(p);
+
+    }
+
+    @Override
+    public Optional<Pedido> readByNumberNamedNative(String numero) {
+        System.out.println("Implementacion de readByNumberNamedNative");
+        Query myquery = this.entityManager
+                .createNativeQuery("Select * from pedidos p WHERE p.pdd_numero=:numeroVariable", Pedido.class);
+        myquery.setParameter("numeroVariable", numero);
+        Pedido p = (Pedido) myquery.getSingleResult();
+        return Optional.ofNullable(p); 
     }
 
 }

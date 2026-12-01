@@ -13,8 +13,11 @@ public interface PedidoRepository {
 
     public Optional<Pedido> readByNumber(String numero);
     public Optional<Pedido> readByNumberNamed(String numero);
-        public Optional<Pedido> readByProductNamed(String producto);
+    public Optional<Pedido> readByProductNamed(String producto);
+    
 
+    public Optional<Pedido> readByProductNamedNative(String producto);
+    public Optional<Pedido> readByNumberNamedNative(String numero);
 
     public List<Pedido> readAll();
 
