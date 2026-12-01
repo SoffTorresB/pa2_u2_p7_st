@@ -48,7 +48,9 @@ public class Main implements QuarkusApplication {
         p1.setProducto("Audifonos Soundcore q11i");
         p1.setPrecio(35.00);
         p1.setNumero("abcdfd");
-      //  pedidoService.guardar(p1);
+        pedidoService.guardar(p1);
+
+        System.out.println(pedidoService.buscarPorNumeroNative("abcdfd"));
 
         List<Pedido> pedidos = this.pedidoService.buscarTodos();
         for (Pedido pedido : pedidos) {
@@ -58,5 +60,37 @@ public class Main implements QuarkusApplication {
         System.out.println(this.pedidoService.buscarPorNumeroNative("abcdfd"));
         return 0;
     }
+
+    //Prueba de busqueda por numero de producto con NamedQuery y agregar una impresion que muestre lo que se imprime en consola y poder identificarlo
+    public void pruebaNamedQueryNumero() {
+
+        System.out.println("Prueba de busqueda por numero de producto con NamedQuery");
+        Pedido p1 = new Pedido();
+        p1.setFecha(LocalDateTime.now());
+        p1.setProducto("Audifonos Soundcore q11i");
+        p1.setPrecio(35.00);
+        p1.setNumero("abcdfd");
+        pedidoService.guardar(p1);
+
+        System.out.println(this.pedidoService.buscarPorNumeroNamed("abcdfd"));
+    }
+
+
+   
+    //Prueba de busqueda por producto con NamedQuery
+    public void pruebaNamedQueryProducto() {
+        System.out.println("Prueba de busqueda por producto con NamedQuery");
+        Pedido p1 = new Pedido();
+        p1.setFecha(LocalDateTime.now());
+        p1.setProducto("Audifonos Soundcore q11i");
+        p1.setPrecio(35.00);
+        p1.setNumero("abcdfd");
+        pedidoService.guardar(p1);
+
+        System.out.println(this.pedidoService.buscarPorProductoNamed("Audifonos Soundcore q11i"));
+    }
+
+
+
 
 }
