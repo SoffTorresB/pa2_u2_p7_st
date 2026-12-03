@@ -63,4 +63,13 @@ public class PedidoService {
         return this.repo.readByNumberNamedNative(numero);
     }
 
+    //read by number criteria
+    public Optional<Pedido> buscarPorNumeroCriteria(String numero) {
+        return this.repo.readByNumberCriteria(numero);
+    }
+
+    //realAllfiltros
+    public List<Pedido> buscarTodosFiltros(String numero, String producto, Double precioMinimoFiltro) {
+        return this.repo.readAllFiltros(numero, producto, precioMinimoFiltro);
+    }
 }

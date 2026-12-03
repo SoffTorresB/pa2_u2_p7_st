@@ -33,5 +33,6 @@ public class ProductoService {
     public void eliminar(Long id) {
         this.repo.deleteById(id);
     }
+    //metodo 
 
 }
