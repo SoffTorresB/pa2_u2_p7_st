@@ -55,9 +55,10 @@ public class PedidoRepositoryImpl implements PedidoRepository {
 
     @Override
     public List<Pedido> readAll() {
-        return this.entityManager
-                .createQuery("SELECT p FROM Pedido p", Pedido.class)
+        List<?> resultados = this.entityManager
+                .createNativeQuery("SELECT * FROM pedidos", Pedido.class)
                 .getResultList();
+        return resultados.stream().map(Pedido.class::cast).toList();
     }
 
 }

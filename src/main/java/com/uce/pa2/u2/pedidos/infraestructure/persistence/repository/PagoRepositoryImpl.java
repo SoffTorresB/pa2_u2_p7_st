@@ -28,9 +28,10 @@ public class PagoRepositoryImpl implements PagoRepository {
 
     @Override
     public List<Pago> readAll() {
-        return this.entityManager
-                .createQuery("SELECT p FROM Pago p", Pago.class)
+        List<?> resultados = this.entityManager
+                .createNativeQuery("SELECT * FROM Pagos", Pago.class)
                 .getResultList();
+        return resultados.stream().map(Pago.class::cast).toList();
     }
 
     @Override

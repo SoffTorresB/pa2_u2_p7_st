@@ -28,9 +28,10 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
 
     @Override
     public List<Categoria> readAll() {
-        return this.entityManager
-                .createQuery("SELECT c FROM Categoria c", Categoria.class)
+        List<?> resultados = this.entityManager
+                .createNativeQuery("SELECT * FROM categoria", Categoria.class)
                 .getResultList();
+        return resultados.stream().map(Categoria.class::cast).toList();
     }
 
     @Override

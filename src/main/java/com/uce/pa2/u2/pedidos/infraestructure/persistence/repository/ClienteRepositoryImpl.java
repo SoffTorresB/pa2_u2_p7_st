@@ -28,9 +28,10 @@ public class ClienteRepositoryImpl implements ClienteRepository {
 
     @Override
     public List<Cliente> readAll() {
-        return this.entityManager
-                .createQuery("SELECT c FROM Cliente c", Cliente.class)
+        List<?> resultados = this.entityManager
+                .createNativeQuery("SELECT * FROM clientes", Cliente.class)
                 .getResultList();
+        return resultados.stream().map(Cliente.class::cast).toList();
     }
 
     @Override

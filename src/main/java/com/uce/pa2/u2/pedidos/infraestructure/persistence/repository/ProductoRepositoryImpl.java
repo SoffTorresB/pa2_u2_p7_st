@@ -28,9 +28,10 @@ public class ProductoRepositoryImpl implements ProductoRepository {
 
     @Override
     public List<Producto> readAll() {
-        return this.entityManager
-                .createQuery("SELECT p FROM Producto p", Producto.class)
+        List<?> resultados = this.entityManager
+                .createNativeQuery("SELECT * FROM productos", Producto.class)
                 .getResultList();
+        return resultados.stream().map(Producto.class::cast).toList();
     }
 
     @Override
