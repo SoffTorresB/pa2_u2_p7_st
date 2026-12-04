@@ -5,11 +5,17 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "productos")
+@NamedQueries({
+        @NamedQuery(name = "Producto.buscarPorId", query = "SELECT p FROM Producto p WHERE p.id = :id"),
+        @NamedQuery(name = "Producto.listarTodos", query = "SELECT p FROM Producto p")
+})
 public class Producto {
     @Id
     @SequenceGenerator(name = "seq_producto", sequenceName = "seq_producto", allocationSize = 1)

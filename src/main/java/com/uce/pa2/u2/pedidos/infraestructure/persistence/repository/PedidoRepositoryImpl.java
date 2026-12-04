@@ -9,7 +9,7 @@ import com.uce.pa2.u2.pedidos.domain.repository.PedidoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.Query;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
 public class PedidoRepositoryImpl implements PedidoRepository {
@@ -24,8 +24,11 @@ public class PedidoRepositoryImpl implements PedidoRepository {
 
     @Override
     public Optional<Pedido> read(Integer id) {
-        Pedido pedido = this.entityManager.find(Pedido.class, id);
-        return Optional.ofNullable(pedido);
+        System.out.println("[NamedQuery] Pedido.buscarPorId");
+        TypedQuery<Pedido> query = this.entityManager.createNamedQuery("Pedido.buscarPorId", Pedido.class);
+        query.setParameter("id", id);
+        List<Pedido> pedidos = query.getResultList();
+        return pedidos.isEmpty() ? Optional.empty() : Optional.of(pedidos.get(0));
     }
 
     @Override
@@ -45,22 +48,17 @@ public class PedidoRepositoryImpl implements PedidoRepository {
 
     @Override
     public Optional<Pedido> readByNumber(String numero) {
-        System.out.println("[NativeQuery] PedidoRepositoryImpl.readByNumber: SELECT * FROM pedidos WHERE ped_numero = :numero");
-        Query query = this.entityManager.createNativeQuery(
-                "SELECT * FROM pedidos WHERE ped_numero = :numero",
-                Pedido.class);
+        System.out.println("[NamedQuery] Pedido.buscarPorNumero");
+        TypedQuery<Pedido> query = this.entityManager.createNamedQuery("Pedido.buscarPorNumero", Pedido.class);
         query.setParameter("numero", numero);
-        List<?> pedidos = query.getResultList();
-        return pedidos.isEmpty() ? Optional.empty() : Optional.of(Pedido.class.cast(pedidos.get(0)));
+        List<Pedido> pedidos = query.getResultList();
+        return pedidos.isEmpty() ? Optional.empty() : Optional.of(pedidos.get(0));
     }
 
     @Override
     public List<Pedido> readAll() {
-        System.out.println("[NativeQuery] PedidoRepositoryImpl.readAll: SELECT * FROM pedidos");
-        List<?> resultados = this.entityManager
-                .createNativeQuery("SELECT * FROM pedidos", Pedido.class)
-                .getResultList();
-        return resultados.stream().map(Pedido.class::cast).toList();
+        System.out.println("[NamedQuery] Pedido.listarTodos");
+        return this.entityManager.createNamedQuery("Pedido.listarTodos", Pedido.class).getResultList();
     }
 
 }

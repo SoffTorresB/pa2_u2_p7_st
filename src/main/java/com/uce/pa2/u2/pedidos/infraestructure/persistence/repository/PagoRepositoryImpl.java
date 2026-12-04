@@ -9,6 +9,7 @@ import com.uce.pa2.u2.pedidos.domain.repository.PagoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
 public class PagoRepositoryImpl implements PagoRepository {
@@ -23,16 +24,17 @@ public class PagoRepositoryImpl implements PagoRepository {
 
     @Override
     public Optional<Pago> read(Integer id) {
-        return Optional.ofNullable(this.entityManager.find(Pago.class, id));
+        System.out.println("[NamedQuery] Pago.buscarPorId");
+        TypedQuery<Pago> query = this.entityManager.createNamedQuery("Pago.buscarPorId", Pago.class);
+        query.setParameter("id", id);
+        List<Pago> pagos = query.getResultList();
+        return pagos.isEmpty() ? Optional.empty() : Optional.of(pagos.get(0));
     }
 
     @Override
     public List<Pago> readAll() {
-        System.out.println("[NativeQuery] PagoRepositoryImpl.readAll: SELECT * FROM Pagos");
-        List<?> resultados = this.entityManager
-                .createNativeQuery("SELECT * FROM Pagos", Pago.class)
-                .getResultList();
-        return resultados.stream().map(Pago.class::cast).toList();
+        System.out.println("[NamedQuery] Pago.listarTodos");
+        return this.entityManager.createNamedQuery("Pago.listarTodos", Pago.class).getResultList();
     }
 
     @Override

@@ -9,6 +9,7 @@ import com.uce.pa2.u2.pedidos.domain.repository.ClienteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
 public class ClienteRepositoryImpl implements ClienteRepository {
@@ -23,16 +24,17 @@ public class ClienteRepositoryImpl implements ClienteRepository {
 
     @Override
     public Optional<Cliente> read(Integer id) {
-        return Optional.ofNullable(this.entityManager.find(Cliente.class, id));
+        System.out.println("[NamedQuery] Cliente.buscarPorId");
+        TypedQuery<Cliente> query = this.entityManager.createNamedQuery("Cliente.buscarPorId", Cliente.class);
+        query.setParameter("id", id);
+        List<Cliente> clientes = query.getResultList();
+        return clientes.isEmpty() ? Optional.empty() : Optional.of(clientes.get(0));
     }
 
     @Override
     public List<Cliente> readAll() {
-        System.out.println("[NativeQuery] ClienteRepositoryImpl.readAll: SELECT * FROM clientes");
-        List<?> resultados = this.entityManager
-                .createNativeQuery("SELECT * FROM clientes", Cliente.class)
-                .getResultList();
-        return resultados.stream().map(Cliente.class::cast).toList();
+        System.out.println("[NamedQuery] Cliente.listarTodos");
+        return this.entityManager.createNamedQuery("Cliente.listarTodos", Cliente.class).getResultList();
     }
 
     @Override
