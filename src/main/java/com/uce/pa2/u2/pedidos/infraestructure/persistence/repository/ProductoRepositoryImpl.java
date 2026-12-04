@@ -24,8 +24,8 @@ public class ProductoRepositoryImpl implements ProductoRepository {
 
     @Override
     public Optional<Producto> read(Integer id) {
-        System.out.println("[NamedQuery] Producto.buscarPorId");
-        TypedQuery<Producto> query = this.entityManager.createNamedQuery("Producto.buscarPorId", Producto.class);
+        System.out.println("[NamedNativeQuery] Producto.buscarPorIdNative");
+        TypedQuery<Producto> query = this.entityManager.createNamedQuery("Producto.buscarPorIdNative", Producto.class);
         query.setParameter("id", id);
         List<Producto> productos = query.getResultList();
         return productos.isEmpty() ? Optional.empty() : Optional.of(productos.get(0));
@@ -33,8 +33,8 @@ public class ProductoRepositoryImpl implements ProductoRepository {
 
     @Override
     public List<Producto> readAll() {
-        System.out.println("[NamedQuery] Producto.listarTodos");
-        return this.entityManager.createNamedQuery("Producto.listarTodos", Producto.class).getResultList();
+        System.out.println("[NamedNativeQuery] Producto.listarTodosNative");
+        return this.entityManager.createNamedQuery("Producto.listarTodosNative", Producto.class).getResultList();
     }
 
     @Override

@@ -24,8 +24,8 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
 
     @Override
     public Optional<Categoria> read(Integer id) {
-        System.out.println("[NamedQuery] Categoria.buscarPorId");
-        TypedQuery<Categoria> query = this.entityManager.createNamedQuery("Categoria.buscarPorId", Categoria.class);
+        System.out.println("[NamedNativeQuery] Categoria.buscarPorIdNative");
+        TypedQuery<Categoria> query = this.entityManager.createNamedQuery("Categoria.buscarPorIdNative", Categoria.class);
         query.setParameter("id", id);
         List<Categoria> categorias = query.getResultList();
         return categorias.isEmpty() ? Optional.empty() : Optional.of(categorias.get(0));
@@ -33,8 +33,8 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
 
     @Override
     public List<Categoria> readAll() {
-        System.out.println("[NamedQuery] Categoria.listarTodos");
-        return this.entityManager.createNamedQuery("Categoria.listarTodos", Categoria.class).getResultList();
+        System.out.println("[NamedNativeQuery] Categoria.listarTodosNative");
+        return this.entityManager.createNamedQuery("Categoria.listarTodosNative", Categoria.class).getResultList();
     }
 
     @Override

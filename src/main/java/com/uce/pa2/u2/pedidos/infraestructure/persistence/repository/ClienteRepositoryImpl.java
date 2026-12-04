@@ -24,8 +24,8 @@ public class ClienteRepositoryImpl implements ClienteRepository {
 
     @Override
     public Optional<Cliente> read(Integer id) {
-        System.out.println("[NamedQuery] Cliente.buscarPorId");
-        TypedQuery<Cliente> query = this.entityManager.createNamedQuery("Cliente.buscarPorId", Cliente.class);
+        System.out.println("[NamedNativeQuery] Cliente.buscarPorIdNative");
+        TypedQuery<Cliente> query = this.entityManager.createNamedQuery("Cliente.buscarPorIdNative", Cliente.class);
         query.setParameter("id", id);
         List<Cliente> clientes = query.getResultList();
         return clientes.isEmpty() ? Optional.empty() : Optional.of(clientes.get(0));
@@ -33,8 +33,8 @@ public class ClienteRepositoryImpl implements ClienteRepository {
 
     @Override
     public List<Cliente> readAll() {
-        System.out.println("[NamedQuery] Cliente.listarTodos");
-        return this.entityManager.createNamedQuery("Cliente.listarTodos", Cliente.class).getResultList();
+        System.out.println("[NamedNativeQuery] Cliente.listarTodosNative");
+        return this.entityManager.createNamedQuery("Cliente.listarTodosNative", Cliente.class).getResultList();
     }
 
     @Override

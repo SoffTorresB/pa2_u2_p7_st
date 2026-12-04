@@ -24,8 +24,8 @@ public class PedidoRepositoryImpl implements PedidoRepository {
 
     @Override
     public Optional<Pedido> read(Integer id) {
-        System.out.println("[NamedQuery] Pedido.buscarPorId");
-        TypedQuery<Pedido> query = this.entityManager.createNamedQuery("Pedido.buscarPorId", Pedido.class);
+        System.out.println("[NamedNativeQuery] Pedido.buscarPorIdNative");
+        TypedQuery<Pedido> query = this.entityManager.createNamedQuery("Pedido.buscarPorIdNative", Pedido.class);
         query.setParameter("id", id);
         List<Pedido> pedidos = query.getResultList();
         return pedidos.isEmpty() ? Optional.empty() : Optional.of(pedidos.get(0));
@@ -48,8 +48,8 @@ public class PedidoRepositoryImpl implements PedidoRepository {
 
     @Override
     public Optional<Pedido> readByNumber(String numero) {
-        System.out.println("[NamedQuery] Pedido.buscarPorNumero");
-        TypedQuery<Pedido> query = this.entityManager.createNamedQuery("Pedido.buscarPorNumero", Pedido.class);
+        System.out.println("[NamedNativeQuery] Pedido.buscarPorNumeroNative");
+        TypedQuery<Pedido> query = this.entityManager.createNamedQuery("Pedido.buscarPorNumeroNative", Pedido.class);
         query.setParameter("numero", numero);
         List<Pedido> pedidos = query.getResultList();
         return pedidos.isEmpty() ? Optional.empty() : Optional.of(pedidos.get(0));
@@ -57,8 +57,8 @@ public class PedidoRepositoryImpl implements PedidoRepository {
 
     @Override
     public List<Pedido> readAll() {
-        System.out.println("[NamedQuery] Pedido.listarTodos");
-        return this.entityManager.createNamedQuery("Pedido.listarTodos", Pedido.class).getResultList();
+        System.out.println("[NamedNativeQuery] Pedido.listarTodosNative");
+        return this.entityManager.createNamedQuery("Pedido.listarTodosNative", Pedido.class).getResultList();
     }
 
 }

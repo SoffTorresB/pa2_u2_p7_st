@@ -24,8 +24,8 @@ public class PagoRepositoryImpl implements PagoRepository {
 
     @Override
     public Optional<Pago> read(Integer id) {
-        System.out.println("[NamedQuery] Pago.buscarPorId");
-        TypedQuery<Pago> query = this.entityManager.createNamedQuery("Pago.buscarPorId", Pago.class);
+        System.out.println("[NamedNativeQuery] Pago.buscarPorIdNative");
+        TypedQuery<Pago> query = this.entityManager.createNamedQuery("Pago.buscarPorIdNative", Pago.class);
         query.setParameter("id", id);
         List<Pago> pagos = query.getResultList();
         return pagos.isEmpty() ? Optional.empty() : Optional.of(pagos.get(0));
@@ -33,8 +33,8 @@ public class PagoRepositoryImpl implements PagoRepository {
 
     @Override
     public List<Pago> readAll() {
-        System.out.println("[NamedQuery] Pago.listarTodos");
-        return this.entityManager.createNamedQuery("Pago.listarTodos", Pago.class).getResultList();
+        System.out.println("[NamedNativeQuery] Pago.listarTodosNative");
+        return this.entityManager.createNamedQuery("Pago.listarTodosNative", Pago.class).getResultList();
     }
 
     @Override
