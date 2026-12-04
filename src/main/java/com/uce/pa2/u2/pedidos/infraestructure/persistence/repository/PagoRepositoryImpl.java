@@ -28,6 +28,7 @@ public class PagoRepositoryImpl implements PagoRepository {
 
     @Override
     public List<Pago> readAll() {
+        System.out.println("[NativeQuery] PagoRepositoryImpl.readAll: SELECT * FROM Pagos");
         List<?> resultados = this.entityManager
                 .createNativeQuery("SELECT * FROM Pagos", Pago.class)
                 .getResultList();

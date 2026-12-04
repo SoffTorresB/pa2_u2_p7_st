@@ -28,6 +28,7 @@ public class ClienteRepositoryImpl implements ClienteRepository {
 
     @Override
     public List<Cliente> readAll() {
+        System.out.println("[NativeQuery] ClienteRepositoryImpl.readAll: SELECT * FROM clientes");
         List<?> resultados = this.entityManager
                 .createNativeQuery("SELECT * FROM clientes", Cliente.class)
                 .getResultList();

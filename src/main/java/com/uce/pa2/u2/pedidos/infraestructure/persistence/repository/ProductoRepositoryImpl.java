@@ -28,6 +28,7 @@ public class ProductoRepositoryImpl implements ProductoRepository {
 
     @Override
     public List<Producto> readAll() {
+        System.out.println("[NativeQuery] ProductoRepositoryImpl.readAll: SELECT * FROM productos");
         List<?> resultados = this.entityManager
                 .createNativeQuery("SELECT * FROM productos", Producto.class)
                 .getResultList();

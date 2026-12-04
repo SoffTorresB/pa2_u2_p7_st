@@ -28,6 +28,7 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
 
     @Override
     public List<Categoria> readAll() {
+        System.out.println("[NativeQuery] CategoriaRepositoryImpl.readAll: SELECT * FROM categoria");
         List<?> resultados = this.entityManager
                 .createNativeQuery("SELECT * FROM categoria", Categoria.class)
                 .getResultList();
