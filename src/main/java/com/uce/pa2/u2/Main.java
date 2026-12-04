@@ -21,48 +21,47 @@ public class Main implements QuarkusApplication {
 
     @Override
     public int run(String... args) throws Exception {
-        System.out.println("[Producto de Prueba]");
+        System.out.println("[Prueba CRUD de Pedido]");
 
-        
-        //insertar
         Pedido pedido = new Pedido();
         pedido.setProducto("Producto de prueba");       
         pedido.setPrecio(100.0);
         pedido.setCantidad(2);
-
         pedido.setFecha("2023-06-01");
         pedido.setNumero("12345");
         this.pedidoService.guardar(pedido);
+        Integer pedidoId = pedido.getId();
+        System.out.println("CREATE: pedido guardado con ID " + pedidoId);
 
-        //READ
-        Optional<Pedido> pedido1 = this.pedidoService.buscarPorId(1);
-        if(pedido1.isPresent()) {
-            System.out.println("Pedido encontrado: " + pedido1.get());
-        } else {
-            System.out.println("Pedido no encontrado");
+        Optional<Pedido> pedidoEncontrado = this.pedidoService.buscarPorId(pedidoId);
+        if (pedidoEncontrado.isEmpty()) {
+            throw new IllegalStateException("READ falló: no se encontró el pedido " + pedidoId);
         }
-       // Pedido pedido1 = this.pedidoService.buscarPorId(2);
-        System.out.println("Pedido encontrado: " + pedido1); 
+        System.out.println("READ por ID: " + pedidoEncontrado.get());
+        System.out.println("READ todos: " + this.pedidoService.listarTodos().size() + " pedido(s)");
 
+        Pedido pedidoActualizado = pedidoEncontrado.get();
+        pedidoActualizado.setPrecio(200.0);
+        this.pedidoService.actualizar(pedidoActualizado);
 
-        //UPDATE
-       // pedido.setPrecio(200.0);
-       //this.pedidoService.actualizar(pedido);
+        Optional<Pedido> pedidoTrasActualizar = this.pedidoService.buscarPorId(pedidoId);
+        if (pedidoTrasActualizar.isEmpty() || pedidoTrasActualizar.get().getPrecio() != 200.0) {
+            throw new IllegalStateException("UPDATE falló para el pedido " + pedidoId);
+        }
+        System.out.println("UPDATE: nuevo precio = " + pedidoTrasActualizar.get().getPrecio());
 
-       // Pedido pedido2 = this.pedidoService.buscarPorId(1);
-       // System.out.println("Pedido encontrado: " + pedido2);
+        Optional<Pedido> pedidoByNumber = this.pedidoService.buscarPorNumero("12345");
+        if (pedidoByNumber.isEmpty()) {
+            throw new IllegalStateException("READ por número falló");
+        }
+        System.out.println("READ por número: " + pedidoByNumber.get());
 
-       //READ by number
-       Optional <Pedido> pedidoByNumber = this.pedidoService.buscarPorNumero("12345");
-       if(pedidoByNumber.isPresent()) {
-        System.out.println("Pedido encontrado por número: " + pedidoByNumber.get());    
-       }else {
-        System.out.println("Pedido no encontrado por número");
-       }
+        this.pedidoService.eliminar(pedidoId);
+        if (this.pedidoService.buscarPorId(pedidoId).isPresent()) {
+            throw new IllegalStateException("DELETE falló para el pedido " + pedidoId);
+        }
+        System.out.println("DELETE: pedido " + pedidoId + " eliminado");
 
         return 0;
-
-
     }
-
 }
