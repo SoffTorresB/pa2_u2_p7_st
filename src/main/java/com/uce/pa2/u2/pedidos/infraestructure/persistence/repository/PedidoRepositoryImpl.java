@@ -9,7 +9,7 @@ import com.uce.pa2.u2.pedidos.domain.repository.PedidoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.TypedQuery;
+import jakarta.persistence.Query;
 
 @ApplicationScoped
 public class PedidoRepositoryImpl implements PedidoRepository {
@@ -45,10 +45,12 @@ public class PedidoRepositoryImpl implements PedidoRepository {
 
     @Override
     public Optional<Pedido> readByNumber(String numero) {
-        TypedQuery<Pedido> query = this.entityManager.createQuery("SELECT p FROM Pedido p WHERE p.numero = :numeroVariable", Pedido.class);
-        query.setParameter("numeroVariable", numero);
-        List<Pedido> pedidos = query.getResultList();
-        return pedidos.isEmpty() ? Optional.empty() : Optional.of(pedidos.get(0));
+        Query query = this.entityManager.createNativeQuery(
+                "SELECT * FROM pedidos WHERE ped_numero = :numero",
+                Pedido.class);
+        query.setParameter("numero", numero);
+        List<?> pedidos = query.getResultList();
+        return pedidos.isEmpty() ? Optional.empty() : Optional.of(Pedido.class.cast(pedidos.get(0)));
     }
 
     @Override
